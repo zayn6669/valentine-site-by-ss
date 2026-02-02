@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Be My Valentine 💖</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(135deg, #ffd6e7, #ffffff);
+        overflow: hidden;
+    }
+
+    .card {
+        background: white;
+        padding: 50px;
+        border-radius: 25px;
+        text-align: center;
+        box-shadow: 0 15px 40px rgba(255, 105, 180, 0.3);
+        z-index: 2;
+    }
+
+    h1 {
+        color: #ff3b8d;
+        font-size: 32px;
+        margin-bottom: 30px;
+    }
+
+    .buttons {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+    }
+
+    button {
+        padding: 12px 30px;
+        font-size: 18px;
+        border-radius: 30px;
+        border: none;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    #yes {
+        background: #ff4da6;
+        color: white;
+    }
+
+    #no {
+        background: #eee;
+    }
+
+    button:hover {
+        transform: scale(1.1);
+    }
+
+    /* GIF container */
+    #gifBox {
+        margin-top: 25px;
+        display: none;
+    }
+
+    /* floating hearts */
+    .heart {
+        position: absolute;
+        color: pink;
+        font-size: 20px;
+        animation: float 6s linear infinite;
+    }
+
+    @keyframes float {
+        0% { transform: translateY(100vh); opacity: 0; }
+        50% { opacity: 1; }
+        100% { transform: translateY(-10vh); opacity: 0; }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>Will you be my Valentine? 💖</h1>
+
+    <div class="buttons">
+        <button id="yes">Yes 💘</button>
+        <button id="no">No 😢</button>
+    </div>
+
+    <!-- GIF appears here -->
+    <div id="gifBox">
+        <div class="tenor-gif-embed"
+            data-postid="22536058"
+            data-share-method="host"
+            data-aspect-ratio="1"
+            data-width="100%">
+        </div>
+    </div>
+</div>
+
+<script src="https://tenor.com/embed.js" async></script>
+
+<script>
+const yesBtn = document.getElementById("yes");
+const noBtn = document.getElementById("no");
+const gifBox = document.getElementById("gifBox");
+
+let size = 18;
+
+noBtn.addEventListener("click", () => {
+    size += 10;
+    yesBtn.style.fontSize = size + "px";
+    yesBtn.style.padding = (size/2) + "px " + size + "px";
+});
+
+yesBtn.addEventListener("click", () => {
+    gifBox.style.display = "block";
+    yesBtn.innerText = "Yayyy 💖";
+});
+
+// floating hearts
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.innerHTML = "💗";
+    heart.classList.add("heart");
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 25 + 15) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
